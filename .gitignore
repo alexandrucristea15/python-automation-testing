@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.playwright/
+test-results/
+pytest_cache/
+.DS_Store
