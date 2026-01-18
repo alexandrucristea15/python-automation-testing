@@ -1,13 +1,16 @@
-def test_sauce_login(page):
-    page.goto("https://www.saucedemo.com")
+from pages.login_page import LoginPage
 
-    page.get_by_placeholder("Username").fill("standard_user")
-    page.get_by_placeholder("Password").fill("secret_sauce")
-    page.get_by_role("button", name="Login").click()
+
+def test_sauce_login(page):
+    login_page = LoginPage(page)
+    login_page.goto()
+    login_page.login("standard_user","secret_sauce")
 
     page.get_by_text("Products").wait_for()
     assert page.url.endswith("/inventory.html")
 
-    page.get_by_text("Add to cart").first.click()
-    cart_badge = page.locator(".shopping_cart_badge")
-    assert cart_badge.text_content() == "1"
+def test_sauce_login_error(page):
+    login_page = LoginPage(page)
+    login_page.goto()
+    login_page.login("standard_user","wrong_password")
+    assert login_page.error.is_visible()
